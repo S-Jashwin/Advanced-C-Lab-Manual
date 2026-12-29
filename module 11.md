@@ -1,177 +1,216 @@
-EXP NO 26: C PROGRAM TO DISPLAY STACK ELEMENTS USING LINKED LIST.
+EXP NO:21 C PROGRAM TO CREATE A FUNCTION TO FIND THE GREATEST NUMBER
 Aim:
-To write a C program to display stack elements using linked list.
+To write a C program to create a function to find the greatest number
 
 Algorithm:
-1.	Define a structure Node with two members: data to store the integer value and next to point to the next node in the linked list.
-2.	Declare a global variable head representing the starting node of the linked list.
-3.	Define a function display to print the elements of the linked list.
-4.	Declare a pointer p and initialize it with the head of the linked list.
-5.	Use a while loop to traverse the linked list:
-6.	Print the data of the current node.
-7.	Move to the next node using the next pointer.
+1.	Include the necessary header #include <stdio.h>.
+2.	Use a series of if and else if statements to compare the values and return the maximum among them.
+3.	Declare variables n1, n2, n3, n4, and greater to store user input and the result.
+4.	Use scanf to take four integers as input.
+5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-
 ```
-struct Node   
-{  
-float data;  
-struct Node *next;  
-}*head;  
-void display()  
-{ 
-    struct Node *current=head;
-    while(current!=NULL)
+#include <stdio.h>
+int max_of_four(int a, int b, int c, int d)
+{
+    int max=a;
+    if(b>max)
     {
-        printf("%.2f\n",current->data);
-        current=current->next;
+        max=b;
     }
+    else if(c>max)
+    {
+        max=c;
+    }
+    else if(d>max)
+    {
+        max=d;
+    }
+    return max;
+}
+int main()
+{
+    int a,b,c,d;
+    scanf("%d%d%d%d",&a,&b,&c,&d);
+    printf("%d",max_of_four(a,b,c,d));
+    return 0;
 }
 ```
 
 Output:
 
-<img width="424" height="469" alt="image" src="https://github.com/user-attachments/assets/e2455ce6-7000-40ff-b8dc-4463a05dd5ae" />
+<img width="272" height="269" alt="image" src="https://github.com/user-attachments/assets/2c2e72e9-b2fd-44e6-8d7b-f493d36d79d9" />
+
+
+Result:
+Thus, the program has been verified successfully.
+All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
+ 
+EXP NO:22 C PROGRAM TO PRINT THE MAXIMUM VALUES FOR THE AND, OR AND  XOR COMPARISONS
+Aim:
+To write a C program to print the maximum values for the AND, OR and XOR comparisons
+
+Algorithm:
+1.	Define a function calculate_the_max that takes two integers n and k as parameters.
+2.	Declare variables a, o, and x to store the maximum values for AND, OR, and XOR operations, respectively.
+3.	Use nested loops to iterate through pairs of integers (i, j) from 1 to n.
+4.	Within the loops, check conditions for AND, OR, and XOR operations and update the corresponding maximum values (a, o, x).
+5.	Declare variables n and k to store user input.
+6.	Use scanf to take two integers as input.
+7.	Call the calculate_the_max function with input values.
+ 
+Program:
+
+```
+#include <stdio.h>
+void calculate_the_maximum(int n,int k)
+{
+    int max_and=0,max_or=0,max_xor=0;
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=i+1;j<=n;j++)
+        {
+            int and_res=i&j;
+            int or_res=i|j;
+            int xor_res=i^j;
+            
+            if(and_res<k && and_res>max_and)
+            {
+                max_and=and_res;
+            }
+            if(or_res<k && or_res>max_or)
+            {
+                max_or=or_res;
+            }
+            if(xor_res<k && xor_res>max_xor)
+            {
+                max_xor=xor_res;
+            }
+        }
+        
+    }
+    printf("%d\n%d\n%d",max_and,max_or,max_xor);
+}
+int main()
+{
+    int n,k;
+    scanf("%d%d",&n,&k);
+    calculate_the_maximum(n,k);
+    return 0;
+}
+```
+
+Output:
+
+<img width="274" height="307" alt="image" src="https://github.com/user-attachments/assets/b669111c-bcb3-4dba-8b9b-a84e6a9e97c6" />
 
 
 Result:
 
 Thus, the program has been verified successfully.
 All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
-
-
-EXP.NO 27: C PROGRAM TO POP AN ELEMENT FROM THE GIVEN STACK USING 
-LINKED LIST.
+ 
+EXP NO:23 C PROGRAM TO WRITE THE LOGIC FOR THE REQUESTS
 Aim:
-To write a C program to pop an element from the given stack using liked list.
+To write a C program to write the logic for the requests
 
 Algorithm:
-1.	Check for Empty Stack
-2.	If head is equal to NULL, Print "Stack is empty."
-3.	Else Proceed to the next step.
-4.	Set head to point to the next node in the stack.
+1.	Declare variables noshel and noque to store the number of shelves and the number of queries, respectively.
+2.	Use scanf to take two integers as input for the number of shelves and queries.
+3.	Declare a 2D array shelarr to represent shelves and books, and an array nobookarr to store the number of books on each shelf.
+4.	Declare variables k and c to keep track of the book index and the total number of books.
+5.	Use a for loop to iterate over the queries.
  
 Program:
 ```
-struct Node   
-{  
-float data;  
-struct Node *next;  
-}*head;  
-void pop()  
-{ 
-    if(head!=0)
+#include<stdio.h>
+#define MAX_BOOKS_PER_SHELF 100
+int main()
+{
+    int n,m;
+    scanf("%d%d",&n,&m);
+    int shelfs[n][100];
+    int shelf_size[n];
+    for(int i=0;i<n;i++)
     {
-        head=head->next;
+        shelf_size[i]=0;
     }
-    else
+    for(int i=0;i<m;i++)
     {
-        printf("stack is empty");
+        int query;
+        scanf("%d",&query);
+        if(query==1)
+        {
+            int x,y;
+            scanf("%d%d",&x,&y);
+            shelfs[x][shelf_size[x]]=y;
+            shelf_size[x]++;
+        }
+        else if(query==2)
+        {
+            int x,y;
+            scanf("%d%d",&x,&y);
+            printf("%d\n",shelfs[x][y]);
+        }
+        else if (query==3)
+        {
+            int x;
+            scanf("%d",&x);
+            printf("%d\n",shelf_size[x]);
+        }
     }
+    return 0;
 }
-```
 
+```
 Output:
 
-<img width="1059" height="599" alt="image" src="https://github.com/user-attachments/assets/1b03ec2c-ab4d-40d6-98ef-bddda0419d7f" />
-
+<img width="276" height="223" alt="image" src="https://github.com/user-attachments/assets/23f09bad-0eb3-4425-87d2-93a9784de421" />
 
 Result:
 
 Thus, the program has been verified successfully.
 All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
-EXP NO:28 C PROGRAM TO DISPLAY QUEUE ELEMENTS USING LINKED LIST.
-Aim:
-To write a C program to display queue elements using linked list.
-Algorithm:
-1.	Check if Queue is Empty
-2.	Display Queue Elements
-3.	Print the data of the current node pointed to by front
-4.	Update front to point to the next node.
-5.	End the display function.
- 
-Program:
 
+  
+EXP NO:24 C PROGRAM PRINT THE SUM OF THE INTEGERS IN THE ARRAY.
+Aim:
+To write a C program print the sum of the integers in the array.
+
+Algorithm:
+1.	Declare a variable n to store the number of integers.
+2.	Use scanf to take an integer n as input.
+3.	Declare an array a of size n to store the integers.
+4.	Declare a variable sum and initialize it to zero.
+5.	Use a for loop to iterate n times:
+6.	Use scanf to input each integer and add it to the sum.
+7.	Print the final sum using printf.
+
+
+
+Program:
 ```
-struct Node
+#include<stdio.h>
+int main()
 {
-   int data;
-   struct Node *next;
-}*front=NULL,*rear=NULL;
-void display()
-{
- struct Node *current=front;
- if(current==NULL)
- {
-     printf("queue is empty");
- }
- else
- {
- printf("queue elements:\n");
- while(current!=NULL)
-{
+    int n;
+    scanf("%d",&n);
+    int arr[n];
+    int sum=0;
+    for(int i=0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+        sum+=arr[i];
+    }
+    printf("%d",sum);
     
-   printf("%c\n",current->data);
-   current=current->next;
-}
-}
+    
 }
 ```
-
 Output:
 
-<img width="544" height="524" alt="image" src="https://github.com/user-attachments/assets/8c94d797-49ff-4eea-ac55-31cc69b6c68e" />
-
-
-Result:
-
-Thus, the program has been verified successfully.
-All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
-
- 
-EXP NO:29 C PROGRAM TO INSERT ELEMENTS IN QUEUE USING LINKED LIST
-
-Aim:
-To write a C program to insert elements in queue using linked list
-
-Algorithm:
-1.	Allocate Memory for New Node
-2.	Set Data and Next Pointer
-3.	Check if Queue is Empty
-4.	Set both front and rear to point to the new node p.
-5.	Set the next pointer of the current rear to point to the new node p.
-6.	End of Enqueue Operation
- 
-Program:
-
-```
-struct Node
-{
-   int data;
-   struct Node *next;
-}*front=NULL,*rear=NULL;
-void enqueue(int data)
-{
-    struct Node *current = (struct Node*)malloc(sizeof(struct Node));
-    current->data = data;
-    current->next = NULL;
-
-    if (front == NULL)
-    {
-        front = rear = current;
-    }
-    else
-    {
-        rear->next = current;
-        rear = current;
-    }
-}
-```
-
-Output:
-
-<img width="542" height="518" alt="image" src="https://github.com/user-attachments/assets/115f1ef8-40d7-404a-a7be-183642ce15de" />
+<img width="740" height="218" alt="image" src="https://github.com/user-attachments/assets/9a19841a-ca5c-4ac3-a436-020ee6e5fb5b" />
 
 
 Result:
@@ -180,46 +219,49 @@ Thus, the program has been verified successfully.
 All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
 
 
-EXP NO:30 C FUNCTION TO FIND THE PEEK OF QUEUE USING LINKED LIST.
+ EXP NO 25: C PROGRAM TO COUNT THE NUMBER OF WORDS IN A      SENTENCE
+
 
 
 Aim:
 
-The aim of this function is to retrieve the "peek" (the front element) of a queue implemented using a linked list
+To write a C program that counts the number of words in a given sentence.
 
 Algorithm:
 
-1.	Check if the queue is empty:
-o	If the queue is empty (i.e., the front pointer is NULL), return an error or a message indicating that the queue is empty.
-2.	Access the front element:
-o	If the queue is not empty, return the data stored in the front node of the linked list (i.e., the element at the head of the queue).
+1.	Input the sentence: Take a sentence from the user.
+2.	Initialize a counter variable: This will keep track of the number of words.
+3.	Process each character of the sentence:
+o	Iterate through the sentence, checking each character.
+o	If a character is not a space, it may belong to a word. If it's the first non-space character after a space or at the start, increment the word count.
+4.	Handle spaces and punctuation: Skip over spaces, punctuation marks, and consider each word as a sequence of characters separated by spaces.
+5.	Display the result: After processing the sentence, output the total word count.
+
+
 
 Program:
-
 ```
-struct Node
+#include<stdio.h>
+#include<string.h>
+int main()
 {
-   float data;
-   struct Node *next;
-}*front=NULL,*rear=NULL;
-void peek()
-{
-    if(front==NULL)
-    {
-        printf("queue is empty");
-    }
-    else
-    {
-        printf("%.2f",front->data);
-    }
+    char str[100];
+    fgets(str,sizeof(str),stdin);
+    int len=sizeof(str);
+    int count=1;
+     for(int i=0;i<len-1;i++){
+         if(str[i]==' ')
+         count++;
+         
+     }
+     printf("Total number of words in the string is :%d",count);
+    return 0;
 }
 ```
 
 Output:
 
-<img width="433" height="546" alt="image" src="https://github.com/user-attachments/assets/f8cf2f83-7b33-4f63-915f-d0ee5353213e" />
-
-
+<img width="945" height="175" alt="image" src="https://github.com/user-attachments/assets/310bffdd-11f0-404c-ab8c-296c483f31d2" />
 
 
 Result:
@@ -229,6 +271,6 @@ Thus, the program has been verified successfully.
 All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
 
 
-
-
-
+Thus, the program has been verified successfully.
+All outputs were obtained as expected, the logic was validated, and the execution was completed without any errors or issues.
+ 
